@@ -25,8 +25,9 @@ public class FaceRacerJob
 
         var httpClient = new HttpClient();
         var api = new RaceFacerApi(httpClient);
+        var newApi = new RaceArtApi(httpClient);
         var chart = new ChartLaps(httpClient);
-        _faceRacerService = new Services.FaceRacerService(_serverSettings, api);
+        _faceRacerService = new Services.FaceRacerService(_serverSettings, api, newApi);
         if (!_serverSettings.BotDisabled)
         {
             _telegramBot = new TelegramBot(_serverSettings, api, chart);

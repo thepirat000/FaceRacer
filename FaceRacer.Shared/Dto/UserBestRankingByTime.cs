@@ -9,8 +9,4 @@ public class UserBestRankingByTime
     public string date { get; set; }
     public string profile_url { get; set; }
     public string uuid { get; set; }
-    public string weather_track_temp { get; set; }
-    public string weather_air_temp { get; set; }
-    public string weather_humidity { get; set; }
-    public string weather_air_pressure { get; set; }
 }

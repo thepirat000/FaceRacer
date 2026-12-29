@@ -7,6 +7,12 @@ public class AppSettings
     public int TrackId { get; set; } = 1417;
     public int KartId { get; set; } = 282;
 
+    // RaceArt API:
+    public string TrackSlug { get; set; }
+    public string TrackConfiguration { get; set; }
+    public int TrackConfigurationId { get; set; }
+    public string KartType { get; set; }
+    public int KartTypeId { get; set; }
 
     // Not in appsettings.json, set by arguments or environment variables
     public bool BotDisabled { get; set; }

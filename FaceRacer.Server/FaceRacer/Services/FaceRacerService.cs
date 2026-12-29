@@ -17,6 +17,7 @@ namespace FaceRacer.Services;
 public class FaceRacerService
 {
     public readonly RaceFacerApi _raceFacerApi;
+    public readonly RaceArtApi _raceArtApi;
     private AppSettings _appSettings;
     private static readonly RetryStrategyOptions RetryOptions = new()
     {
@@ -31,9 +32,10 @@ public class FaceRacerService
     };
     private static readonly ResiliencePropertyKey<Period> PeriodPropertyKey = new(nameof(Period));
 
-    public FaceRacerService(AppSettings appSettings, RaceFacerApi raceFacerApi)
+    public FaceRacerService(AppSettings appSettings, RaceFacerApi raceFacerApi, RaceArtApi raceArtApi)
     {
         _raceFacerApi = raceFacerApi;
+        _raceArtApi = raceArtApi;
         _appSettings = appSettings;
     }
 
@@ -185,7 +187,7 @@ public class FaceRacerService
         return results.ToDictionary();
     }
 
-    private async Task TryGetRanking(IDictionary<Period, List<Ranking>>  results, Period period, CancellationToken cancellationToken)
+    private async Task TryGetRanking(IDictionary<Period, List<Ranking>> results, Period period, CancellationToken cancellationToken)
     {
         var pipeline = new ResiliencePipelineBuilder().AddRetry(RetryOptions).Build();
         try
